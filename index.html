@@ -1,115 +1,97 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#123b72">
-<title>EPS NOTATION</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b72"><title>EPS NOTATION V2</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <style>
-:root{--blue:#123b72;--blue2:#1d5ca8;--orange:#f28c28;--bg:#f3f6fb;--card:#fff;--text:#172235;--muted:#65738a;--line:#e1e7f0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text)}
-header{background:linear-gradient(120deg,var(--blue),var(--blue2));color:white;padding:22px 18px 20px;border-radius:0 0 22px 22px}
-header .tag{font-size:11px;letter-spacing:1.5px;opacity:.8;font-weight:700}h1{font-size:25px;margin:5px 0}header p{margin:0;color:#dbe8fa;font-size:13px}
-main{max-width:850px;margin:auto;padding:14px}
-.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}
-.tab{border:0;border-radius:12px;padding:10px 13px;background:#e4eaf3;color:#30415c;font-weight:700;white-space:nowrap}
-.tab.active{background:var(--blue);color:white}
-.panel{display:none}.panel.active{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 13px;box-shadow:0 3px 12px #19385d08}
-h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-label{display:block;font-size:12px;font-weight:700;color:#42516a;margin:0 0 5px}
-input,select,textarea{width:100%;border:1px solid #d6deea;border-radius:10px;padding:11px;background:white;color:var(--text);font:inherit;min-width:0}
-input[type=file]{padding:9px;font-size:12px}
-button{border:0;border-radius:11px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;font-size:13px;cursor:pointer}
-button.secondary{background:#e8eef7;color:var(--blue)}button.orange{background:var(--orange);color:#271600}
-button.danger{background:#fff0ef;color:#b42318}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:#f4f7fc;border-radius:12px;padding:11px}.stat b{display:block;font-size:22px;color:var(--blue)}.stat span{font-size:11px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:570px}th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left}th{background:#f5f7fb;color:#40516b;position:sticky;top:0}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px}
-.empty{text-align:center;color:var(--muted);padding:20px;font-size:13px}
-.note{font-weight:800;color:var(--blue)}.pill{background:#edf4ff;color:#1b579a;border-radius:30px;padding:3px 7px;font-size:10px;font-weight:700}
-.hint{background:#fff7e9;border:1px solid #ffe1b7;padding:10px;border-radius:10px;font-size:12px;color:#70420b;line-height:1.5}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.statgrid{grid-template-columns:repeat(3,1fr)}header{padding-top:18px}}
-@media print{header,.tabs,.no-print,footer{display:none!important}body{background:white}main{max-width:none;padding:0}.panel{display:none!important}#results{display:block!important}.card{box-shadow:none;border:0;padding:0}.tablewrap{overflow:visible;border:0}table{min-width:0;font-size:10px}th,td{padding:5px}}
-</style>
-</head>
+:root{--blue:#123b72;--blue2:#1d5ca8;--orange:#f28c28;--bg:#f3f6fb;--ink:#172235;--muted:#65738a;--line:#e1e7f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px system-ui,Arial;color:var(--ink)}
+header{background:linear-gradient(120deg,var(--blue),var(--blue2));color:white;padding:22px 18px;border-radius:0 0 22px 22px}
+header small{letter-spacing:1.5px;font-weight:700;opacity:.8}h1{font-size:25px;margin:5px 0}header p{margin:0;color:#dce8f7}
+main{max-width:1000px;margin:auto;padding:14px}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 13px}
+.tab{white-space:nowrap;border:0;border-radius:11px;padding:10px 13px;background:#e4eaf3;color:#30415c;font-weight:700}.tab.active{background:var(--blue);color:white}
+.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:13px;box-shadow:0 3px 12px #19385d08}
+h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{display:block;font-size:12px;font-weight:700;color:#42516a;margin-bottom:5px}
+input,select{width:100%;min-width:0;border:1px solid #d6deea;border-radius:10px;padding:10px;background:white;font:inherit;color:var(--ink)}
+button{border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:white;font-weight:700;cursor:pointer}button.alt{background:#e8eef7;color:var(--blue)}button.orange{background:var(--orange);color:#281600}button.red{background:#fff0ef;color:#ad2922}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f3f6fb;padding:11px;border-radius:11px}.stat b{display:block;font-size:22px;color:var(--blue)}.stat span{font-size:11px;color:var(--muted)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:650px;font-size:12px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#f3f6fb;color:#40516b;position:sticky;top:0}.note{font-weight:800;color:var(--blue)}
+.pill{font-size:10px;background:#edf4ff;color:#1b579a;padding:3px 7px;border-radius:30px}.hint{background:#fff7e9;border:1px solid #ffe1b7;color:#70420b;padding:10px;border-radius:10px;font-size:12px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}.hide{display:none!important}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+@media print{header,.tabs,.no-print,footer{display:none!important}body{background:white}main{padding:0}.panel{display:none!important}#results{display:block!important}.card{border:0;box-shadow:none}.tablewrap{overflow:visible}table{min-width:0;font-size:9px}th,td{white-space:normal;padding:4px}}
+</style></head>
 <body>
-<header><div class="tag">OUTIL DE GESTION SCOLAIRE</div><h1>EPS NOTATION</h1><p>Gestion des performances et calcul automatique des notes</p></header>
+<header><small>GESTION SCOLAIRE · VERSION 2</small><h1>EPS NOTATION</h1><p>Classes, importation, barèmes et résultats</p></header>
 <main>
-<div class="tabs no-print">
-<button class="tab active" data-tab="home">Tableau de bord</button>
-<button class="tab" data-tab="students">Élèves</button>
-<button class="tab" data-tab="scales">Barèmes</button>
-<button class="tab" data-tab="results">Résultats</button>
-</div>
+<nav class="tabs no-print">
+<button class="tab active" data-tab="home">Accueil</button><button class="tab" data-tab="students">Élèves</button><button class="tab" data-tab="scales">Barèmes</button><button class="tab" data-tab="results">Résultats</button><button class="tab" data-tab="backup">Sauvegarde</button>
+</nav>
 <section id="home" class="panel active">
- <div class="card"><h2>Vue d'ensemble</h2><div class="statgrid">
-  <div class="stat"><b id="countStudents">0</b><span>Élèves</span></div><div class="stat"><b id="countScales">0</b><span>Lignes de barème</span></div><div class="stat"><b id="countRated">0</b><span>Notes calculées</span></div>
- </div></div>
- <div class="card"><h2>Démarrage rapide</h2><p class="muted">1. Importez les élèves. 2. Ajoutez les barèmes. 3. Consultez et exportez les résultats.</p>
- <div class="actions"><button onclick="tab('students')">Ajouter des élèves</button><button class="secondary" onclick="tab('scales')">Configurer les barèmes</button><button class="orange" onclick="tab('results')">Voir les résultats</button></div></div>
- <div class="card"><h2>Format des fichiers CSV</h2><p class="muted">Élèves : nom,sexe,End,Flex,Abdo,Pom. Sexe : M ou F. Les performances d'endurance peuvent être au format 3:29 ou 3'29".</p><p class="muted">Barèmes : epreuve,sexe,performance,note. Exemple : End,M,3:31,15</p><div class="actions"><button class="secondary" onclick="downloadTemplate('students')">Modèle élèves CSV</button><button class="secondary" onclick="downloadTemplate('scales')">Modèle barèmes CSV</button></div></div>
+<div class="card"><h2>Tableau de bord</h2><div class="stats"><div class="stat"><b id="nStudents">0</b><span>Élèves</span></div><div class="stat"><b id="nScales">0</b><span>Lignes de barème</span></div><div class="stat"><b id="nGrades">0</b><span>Notes calculées</span></div></div></div>
+<div class="card"><h2>Commencer</h2><p class="muted">Sélectionnez une classe, importez les élèves et les barèmes, puis consultez les notes calculées.</p><div class="grid"><div><label>Classe active</label><select id="classHome" onchange="setClass(this.value)"></select></div><div><label>Année scolaire</label><input id="schoolYear" placeholder="2026-2027" onchange="saveMeta()"></div></div><div class="actions"><button onclick="go('students')">Gérer les élèves</button><button class="alt" onclick="go('scales')">Gérer les barèmes</button><button class="orange" onclick="go('results')">Voir les résultats</button></div></div>
+<div class="card"><h2>Formats acceptés</h2><p class="muted">Élèves : CSV, Excel (.xlsx) et Word (.docx). Barèmes : CSV et Excel. Export : CSV, Excel, document Word compatible, PDF par impression et image JPG.</p><div class="hint">Les fichiers Word doivent contenir un tableau avec une ligne d'en-tête identifiable (Nom et prénom, sexe, End, Flex, Abdo, Pom). Vérifiez toujours les données importées avant de calculer les notes.</div></div>
 </section>
 <section id="students" class="panel">
- <div class="card"><h2>Ajouter un élève</h2><div class="grid">
- <div><label>Nom et prénom</label><input id="sname" placeholder="Ex. Diallo Zelia"></div>
- <div><label>Sexe</label><select id="ssex"><option value="F">Fille (F)</option><option value="M">Garçon (M)</option></select></div>
- <div><label>Endurance</label><input id="sEnd" placeholder="Ex. 3:29"></div>
- <div><label>Flexions</label><input id="sFlex" type="number" min="0" placeholder="Performance"></div>
- <div><label>Abdominaux</label><input id="sAbdo" type="number" min="0" placeholder="Performance"></div>
- <div><label>Pompes</label><input id="sPom" type="number" min="0" placeholder="Performance"></div>
- </div><div class="actions"><button onclick="addStudent()">Ajouter l'élève</button><button class="secondary" onclick="document.getElementById('studentFile').click()">Importer CSV</button><input id="studentFile" type="file" accept=".csv,text/csv" hidden onchange="importStudents(this.files[0])"></div></div>
- <div class="card"><h2>Liste des élèves <span class="pill" id="studentPill">0</span></h2><div class="tablewrap"><table><thead><tr><th>N°</th><th>Nom et prénom</th><th>Sexe</th><th>End</th><th>Flex</th><th>Abdo</th><th>Pom</th><th></th></tr></thead><tbody id="studentRows"></tbody></table></div><div class="actions"><button class="danger" onclick="clearStudents()">Vider la liste</button></div></div>
+<div class="card"><h2>Ajouter un élève</h2><div class="grid">
+<div><label>Classe</label><input id="stClass" placeholder="Ex. 3e A"></div><div><label>Nom et prénom</label><input id="stName" placeholder="Nom complet"></div>
+<div><label>Sexe</label><select id="stSex"><option value="F">Fille (F)</option><option value="M">Garçon (M)</option></select></div>
+<div><label>Endurance</label><input id="stEnd" placeholder="3:29"></div><div><label>Flexions</label><input id="stFlex" type="number"></div><div><label>Abdominaux</label><input id="stAbdo" type="number"></div><div><label>Pompes</label><input id="stPom" type="number"></div>
+</div><div class="actions"><button onclick="addStudent()">Ajouter</button><button class="alt" onclick="document.getElementById('studentFile').click()">Importer CSV / Excel / Word</button><input id="studentFile" type="file" accept=".csv,.xlsx,.xls,.docx" hidden onchange="importStudents(this.files[0])"></div></div>
+<div class="card"><div class="grid"><div><h2>Liste des élèves <span class="pill" id="stCount">0</span></h2></div><div><label>Filtrer par classe</label><select id="classFilter" onchange="render()"></select></div></div><div class="tablewrap"><table><thead><tr><th>N°</th><th>Classe</th><th>Nom et prénom</th><th>Sexe</th><th>End</th><th>Flex</th><th>Abdo</th><th>Pom</th><th></th></tr></thead><tbody id="studentRows"></tbody></table></div><div class="actions"><button class="red" onclick="clearStudents()">Supprimer tous les élèves de la classe active</button></div></div>
 </section>
 <section id="scales" class="panel">
- <div class="card"><h2>Ajouter une ligne de barème</h2><div class="grid">
- <div><label>Épreuve</label><select id="btest"><option value="End">Endurance</option><option value="Flex">Flexions</option><option value="Abdo">Abdominaux</option><option value="Pom">Pompes</option></select></div>
- <div><label>Sexe</label><select id="bsex"><option value="M">Garçons (M)</option><option value="F">Filles (F)</option></select></div>
- <div><label>Performance</label><input id="bperf" placeholder="Ex. 3:31 ou 20"></div>
- <div><label>Note entière</label><input id="bnote" type="number" min="0" max="20" step="1" placeholder="Ex. 15"></div>
- </div><div class="actions"><button onclick="addScale()">Ajouter au barème</button><button class="secondary" onclick="document.getElementById('scaleFile').click()">Importer CSV</button><input id="scaleFile" type="file" accept=".csv,text/csv" hidden onchange="importScales(this.files[0])"></div><p class="muted">Pour l'endurance, la performance la plus lente suivante est utilisée si la valeur exacte est absente. Pour les autres épreuves, la valeur de barème la plus proche inférieure ou égale est retenue.</p></div>
- <div class="card"><h2>Barèmes enregistrés <span class="pill" id="scalePill">0</span></h2><div class="tablewrap"><table><thead><tr><th>Épreuve</th><th>Sexe</th><th>Performance</th><th>Note</th><th></th></tr></thead><tbody id="scaleRows"></tbody></table></div><div class="actions"><button class="danger" onclick="clearScales()">Vider les barèmes</button></div></div>
+<div class="card"><h2>Ajouter une ligne de barème</h2><div class="grid"><div><label>Épreuve</label><select id="bTest"><option>End</option><option>Flex</option><option>Abdo</option><option>Pom</option></select></div><div><label>Sexe</label><select id="bSex"><option value="M">Garçons (M)</option><option value="F">Filles (F)</option></select></div><div><label>Performance</label><input id="bPerf" placeholder="3:31 ou 20"></div><div><label>Note entière</label><input id="bNote" type="number" min="0" max="20" step="1"></div></div><div class="actions"><button onclick="addScale()">Ajouter au barème</button><button class="alt" onclick="document.getElementById('scaleFile').click()">Importer CSV / Excel</button><input id="scaleFile" type="file" accept=".csv,.xlsx,.xls" hidden onchange="importScales(this.files[0])"></div><p class="muted">Endurance : performance exacte ou prochaine performance plus lente du barème. Flexions, abdominaux et pompes : performance exacte ou seuil inférieur immédiatement disponible.</p></div>
+<div class="card"><h2>Barèmes enregistrés <span class="pill" id="scaleCount">0</span></h2><div class="tablewrap"><table><thead><tr><th>Épreuve</th><th>Sexe</th><th>Performance</th><th>Note</th><th></th></tr></thead><tbody id="scaleRows"></tbody></table></div><div class="actions"><button class="red" onclick="clearScales()">Supprimer tous les barèmes</button></div></div>
 </section>
 <section id="results" class="panel">
- <div class="card"><h2>Résultats de notation</h2><p class="muted">Les notes sont calculées à partir des barèmes importés ou saisis.</p><div class="tablewrap"><table><thead><tr><th>N°</th><th>Nom et prénom</th><th>Sexe</th><th>End</th><th>Note End</th><th>Flex</th><th>Note Flex</th><th>Abdo</th><th>Note Abdo</th><th>Pom</th><th>Note Pom</th></tr></thead><tbody id="resultRows"></tbody></table></div><div class="actions no-print"><button onclick="exportResults()">Exporter CSV</button><button class="orange" onclick="window.print()">Imprimer / PDF</button></div><p class="muted">Pour obtenir un PDF sur téléphone : choisissez « Enregistrer au format PDF » dans les options d'impression.</p></div>
+<div class="card" id="resultCard"><h2>Résultats EPS</h2><div class="grid"><div><label>Classe</label><select id="resultClass" onchange="render()"></select></div><div><label>Année scolaire</label><input id="resultYear" placeholder="2026-2027" onchange="saveMeta()"></div></div><p class="muted" id="resultSummary"></p><div class="tablewrap"><table id="resultTable"><thead><tr><th>N°</th><th>Nom et prénom</th><th>Sexe</th><th>End</th><th>Note End</th><th>Flex</th><th>Note Flex</th><th>Abdo</th><th>Note Abdo</th><th>Pom</th><th>Note Pom</th></tr></thead><tbody id="resultRows"></tbody></table></div>
+<div class="actions no-print"><button onclick="exportCSV()">CSV</button><button onclick="exportXLSX()">Excel</button><button onclick="exportWord()">Word</button><button class="orange" onclick="window.print()">PDF / Imprimer</button><button class="alt" onclick="exportJPG()">Image JPG</button></div></div>
 </section>
-<footer>EPS NOTATION · Version 1.0 · Données conservées sur cet appareil</footer>
+<section id="backup" class="panel">
+<div class="card"><h2>Sauvegarde et restauration</h2><p class="muted">Exportez régulièrement une copie de vos élèves, barèmes et paramètres. Le fichier JSON permet de restaurer les données sur ce navigateur ou un autre appareil.</p><div class="actions"><button onclick="backup()">Télécharger une sauvegarde</button><button class="alt" onclick="document.getElementById('backupFile').click()">Restaurer une sauvegarde</button><input id="backupFile" type="file" accept=".json,application/json" hidden onchange="restore(this.files[0])"></div></div>
+<div class="card"><h2>Limite de la version actuelle</h2><div class="hint">Les données sont conservées dans le stockage local du navigateur. Elles ne sont pas encore synchronisées automatiquement entre plusieurs téléphones ou utilisateurs. Pour une synchronisation partagée et sécurisée, il faudra ajouter une base de données et un serveur.</div></div>
+</section>
+<footer>EPS NOTATION V2 · Sauvegarde locale · Vérifiez les barèmes avant validation des notes</footer>
 </main>
 <script>
-const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#123b72');tg.setBackgroundColor('#f3f6fb')}catch(e){}}
-let students=JSON.parse(localStorage.getItem('eps_students')||'[]');
-let scales=JSON.parse(localStorage.getItem('eps_scales')||'[]');
-const tests=['End','Flex','Abdo','Pom'];
-function save(){localStorage.setItem('eps_students',JSON.stringify(students));localStorage.setItem('eps_scales',JSON.stringify(scales));render()}
-function tab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
-function addStudent(){let name=document.getElementById('sname').value.trim();if(!name){alert('Saisissez le nom de l’élève.');return}students.push({name,sex:document.getElementById('ssex').value,End:document.getElementById('sEnd').value.trim(),Flex:document.getElementById('sFlex').value.trim(),Abdo:document.getElementById('sAbdo').value.trim(),Pom:document.getElementById('sPom').value.trim()});['sname','sEnd','sFlex','sAbdo','sPom'].forEach(id=>document.getElementById(id).value='');save()}
-function addScale(){let test=btest.value,sex=bsex.value,perf=bperf.value.trim(),note=bnote.value.trim();if(!perf||note===''||!Number.isInteger(Number(note))){alert('Renseignez une performance et une note entière.');return}scales.push({test,sex,perf,note:Number(note)});bperf.value='';bnote.value='';save()}
-function normSex(x){x=(x||'').trim().toUpperCase();return x==='M'||x.startsWith('GAR')?'M':'F'}
-function parseCSV(text){let lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim());return lines.map(line=>{let a=[],v='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if((c===','||c===';')&&!q){a.push(v.trim());v=''}else v+=c}a.push(v.trim());return a})}
-function importStudents(file){if(!file)return;let r=new FileReader();r.onload=()=>{let rows=parseCSV(r.result);let start=/nom|prénom|prenom/i.test(rows[0][0])?1:0;for(let row of rows.slice(start)){if(!row[0])continue;students.push({name:row[0],sex:normSex(row[1]),End:row[2]||'',Flex:row[3]||'',Abdo:row[4]||'',Pom:row[5]||''})}save();alert('Importation terminée.');};r.readAsText(file,'UTF-8');}
-function importScales(file){if(!file)return;let r=new FileReader();r.onload=()=>{let rows=parseCSV(r.result),start=/epreuve|épreuve|test/i.test(rows[0][0])?1:0;for(let row of rows.slice(start)){if(row.length<4||!row[0])continue;let test=row[0].trim(),sex=normSex(row[1]),perf=row[2].trim(),note=Number(row[3]);if(tests.includes(test)&&perf&&Number.isInteger(note))scales.push({test,sex,perf,note})}save();alert('Importation des barèmes terminée.');};r.readAsText(file,'UTF-8')}
-function timeSec(v){let s=String(v).trim().replace(/[’']/g,':').replace(/"/g,'');if(/^\d+:\d{1,2}$/.test(s)){let p=s.split(':').map(Number);return p[0]*60+p[1]}let n=Number(s);return Number.isFinite(n)?n:NaN}
-function grade(test,sex,performance){if(performance===undefined||performance===null||String(performance).trim()==='')return '';let list=scales.filter(x=>x.test===test&&x.sex===sex);if(!list.length)return '';let p=String(performance).trim();if(test==='End'){let val=timeSec(p);if(!Number.isFinite(val))return '';list=list.map(x=>({...x,_v:timeSec(x.perf)})).filter(x=>Number.isFinite(x._v)&&x._v>=val).sort((a,b)=>a._v-b._v);return list.length?list[0].note:''}
-let val=Number(p);if(!Number.isFinite(val))return '';list=list.map(x=>({...x,_v:Number(x.perf)})).filter(x=>Number.isFinite(x._v)&&x._v<=val).sort((a,b)=>b._v-a._v);return list.length?list[0].note:''}
+const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#123b72');tg.setBackgroundColor('#f3f6fb')}catch(e){}}
+let students=JSON.parse(localStorage.getItem('eps2_students')||'[]'),scales=JSON.parse(localStorage.getItem('eps2_scales')||'[]'),meta=JSON.parse(localStorage.getItem('eps2_meta')||'{"year":"2026-2027","activeClass":""}');
+const tests=['End','Flex','Abdo','Pom'];let activeClass=meta.activeClass||'';
+function persist(){localStorage.setItem('eps2_students',JSON.stringify(students));localStorage.setItem('eps2_scales',JSON.stringify(scales));localStorage.setItem('eps2_meta',JSON.stringify(meta));render()}
+function saveMeta(){meta.year=schoolYear.value||resultYear.value||meta.year;persist()}
+function go(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+function setClass(v){activeClass=v;meta.activeClass=v;render()}
+function classes(){return [...new Set(students.map(s=>s.classe).filter(Boolean))].sort()}
+function updateSelects(){let cs=classes();if(!cs.includes(activeClass))activeClass=cs[0]||'';let opts=cs.map(c=>`<option ${c===activeClass?'selected':''}>${esc(c)}</option>`).join('');classHome.innerHTML=opts||'<option value="">Aucune classe</option>';classFilter.innerHTML='<option value="">Toutes les classes</option>'+opts;resultClass.innerHTML=opts||'<option value="">Aucune classe</option>';if(!cs.length){classFilter.value='';resultClass.value=''}schoolYear.value=meta.year||'';resultYear.value=meta.year||'';stClass.value=activeClass||''}
+function addStudent(){let name=stName.value.trim(),cl=stClass.value.trim()||activeClass;if(!name||!cl){alert('Saisissez le nom et la classe.');return}students.push({classe:cl,name,sex:stSex.value,End:stEnd.value.trim(),Flex:stFlex.value.trim(),Abdo:stAbdo.value.trim(),Pom:stPom.value.trim()});activeClass=cl;['stName','stEnd','stFlex','stAbdo','stPom'].forEach(id=>document.getElementById(id).value='');persist()}
+function addScale(){let test=bTest.value,sex=bSex.value,perf=bPerf.value.trim(),note=Number(bNote.value);if(!perf||bNote.value===''||!Number.isInteger(note)||note<0||note>20){alert('Renseignez une performance et une note entière entre 0 et 20.');return}scales.push({test,sex,perf,note});bPerf.value='';bNote.value='';persist()}
+function parseCSV(t){return t.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim()).map(line=>{let a=[],v='',q=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'&&q){v+='"';i++}else if(c==='"')q=!q;else if((c===','||c===';')&&!q){a.push(v.trim());v=''}else v+=c}a.push(v.trim());return a})}
+function normSex(x){x=String(x||'').trim().toUpperCase();return x==='M'||x.startsWith('GAR')?'M':'F'}
+function normHead(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}
+function rowsToStudents(rows){if(!rows.length)return;let heads=rows[0].map(normHead),find=(...names)=>heads.findIndex(h=>names.includes(h));let idx={name:find('nomprenom','nometprenom','nom','eleve'),sex:find('sexe','sex'),classe:find('classe','class'),End:find('end','endurance','performanceendurance'),Flex:find('flex','flexions'),Abdo:find('abdo','abdominaux'),Pom:find('pom','pompes')};let hasHeader=idx.name>=0;let data=hasHeader?rows.slice(1):rows;let added=0;data.forEach(r=>{let name=String(r[hasHeader?idx.name:0]||'').trim();if(!name)return;let at=k=>idx[k]>=0?r[idx[k]]||'':'';students.push({classe:String(at('classe')||activeClass||'Classe à préciser'),name,sex:normSex(at('sex')),End:String(at('End')),Flex:String(at('Flex')),Abdo:String(at('Abdo')),Pom:String(at('Pom'))});added++});persist();alert(added+' élève(s) importé(s). Vérifiez les lignes et la classe.')}
+async function importStudents(file){if(!file)return;let ext=file.name.split('.').pop().toLowerCase();try{if(ext==='xlsx'||ext==='xls'){let wb=XLSX.read(await file.arrayBuffer(),{type:'array'});let ws=wb.Sheets[wb.SheetNames[0]];rowsToStudents(XLSX.utils.sheet_to_json(ws,{header:1,defval:''}))}else if(ext==='docx'){let ab=await file.arrayBuffer(),res=await mammoth.convertToHtml({arrayBuffer:ab});let doc=new DOMParser().parseFromString(res.value,'text/html'),table=doc.querySelector('table');if(!table)throw Error('Aucun tableau trouvé dans le document Word.');let rows=[...table.rows].map(tr=>[...tr.cells].map(td=>td.innerText.trim()));rowsToStudents(rows)}else{rowsToStudents(parseCSV(await file.text()))}}catch(e){alert('Import impossible : '+e.message)}studentFile.value=''}
+async function importScales(file){if(!file)return;try{let rows;if(file.name.match(/\.xlsx?$/i)){let wb=XLSX.read(await file.arrayBuffer(),{type:'array'});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''})}else rows=parseCSV(await file.text());let head=rows[0].map(normHead),header=head.includes('epreuve')||head.includes('test'),data=header?rows.slice(1):rows;data.forEach(r=>{let test=String(r[0]||'').trim(),sex=normSex(r[1]),perf=String(r[2]||'').trim(),note=Number(r[3]);if(tests.includes(test)&&perf&&Number.isInteger(note))scales.push({test,sex,perf,note})});persist();alert('Importation des barèmes terminée. Vérifiez les lignes importées.')}catch(e){alert('Import impossible : '+e.message)}scaleFile.value=''}
+function timeSec(v){let s=String(v).trim().replace(/[’']/g,':').replace(/"/g,'');if(/^\d+:\d{1,2}$/.test(s)){let a=s.split(':').map(Number);return a[0]*60+a[1]}let n=Number(s);return Number.isFinite(n)?n:NaN}
+function grade(test,sex,p){if(p===undefined||p===null||String(p).trim()==='')return '';let a=scales.filter(x=>x.test===test&&x.sex===sex);if(test==='End'){let v=timeSec(p);a=a.map(x=>({...x,v:timeSec(x.perf)})).filter(x=>Number.isFinite(x.v)&&x.v>=v).sort((x,y)=>x.v-y.v);return a.length?a[0].note:''}let v=Number(p);a=a.map(x=>({...x,v:Number(x.perf)})).filter(x=>Number.isFinite(x.v)&&x.v<=v).sort((x,y)=>y.v-x.v);return a.length?a[0].note:''}
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){countStudents.textContent=students.length;countScales.textContent=scales.length;countRated.textContent=students.reduce((n,s)=>n+tests.filter(t=>grade(t,s.sex,s[t])!=='').length,0);studentPill.textContent=students.length;scalePill.textContent=scales.length;
-studentRows.innerHTML=students.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.name)}</td><td>${s.sex}</td><td>${esc(s.End)}</td><td>${esc(s.Flex)}</td><td>${esc(s.Abdo)}</td><td>${esc(s.Pom)}</td><td><button class="danger" onclick="removeStudent(${i})">×</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">Aucun élève enregistré.</td></tr>';
-scaleRows.innerHTML=scales.map((s,i)=>`<tr><td>${s.test}</td><td>${s.sex}</td><td>${esc(s.perf)}</td><td>${s.note}</td><td><button class="danger" onclick="removeScale(${i})">×</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Aucun barème enregistré.</td></tr>';
-resultRows.innerHTML=students.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.name)}</td><td>${s.sex}</td><td>${esc(s.End)}</td><td class="note">${grade('End',s.sex,s.End)}</td><td>${esc(s.Flex)}</td><td class="note">${grade('Flex',s.sex,s.Flex)}</td><td>${esc(s.Abdo)}</td><td class="note">${grade('Abdo',s.sex,s.Abdo)}</td><td>${esc(s.Pom)}</td><td class="note">${grade('Pom',s.sex,s.Pom)}</td></tr>`).join('')||'<tr><td colspan="11" class="empty">Importez d’abord les élèves.</td></tr>'}
-function removeStudent(i){if(confirm('Supprimer cet élève ?')){students.splice(i,1);save()}}
-function removeScale(i){if(confirm('Supprimer cette ligne de barème ?')){scales.splice(i,1);save()}}
-function clearStudents(){if(confirm('Supprimer tous les élèves ?')){students=[];save()}}
-function clearScales(){if(confirm('Supprimer tous les barèmes ?')){scales=[];save()}}
-function csvCell(x){return '"'+String(x??'').replace(/"/g,'""')+'"'}
-function exportResults(){let head=['Numero','Nom et prénom','Sexe','End','Note End','Flex','Note Flex','Abdo','Note Abdo','Pom','Note Pom'];let rows=students.map((s,i)=>[i+1,s.name,s.sex,s.End,grade('End',s.sex,s.End),s.Flex,grade('Flex',s.sex,s.Flex),s.Abdo,grade('Abdo',s.sex,s.Abdo),s.Pom,grade('Pom',s.sex,s.Pom)]);download('\uFEFF'+[head,...rows].map(r=>r.map(csvCell).join(';')).join('\r\n'),'resultats_eps.csv','text/csv;charset=utf-8')}
-function download(content,name,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-function downloadTemplate(kind){let content=kind==='students'?'nom,sexe,End,Flex,Abdo,Pom\nDiallo Zelia,F,3:29,20,30,10\n':'epreuve,sexe,performance,note\nEnd,M,3:31,15\nEnd,F,3:45,15\nFlex,M,20,15\nFlex,F,15,15\nAbdo,M,30,15\nPom,F,10,15\n';download(content,kind==='students'?'modele_eleves.csv':'modele_baremes.csv','text/csv;charset=utf-8')}
+function filtered(){let c=resultClass.value;return students.filter(s=>!c||s.classe===c)}
+function render(){updateSelects();nStudents.textContent=students.length;nScales.textContent=scales.length;nGrades.textContent=students.reduce((n,s)=>n+tests.filter(t=>grade(t,s.sex,s[t])!=='').length,0);let sf=classFilter.value;let list=students.filter(s=>!sf||s.classe===sf);stCount.textContent=list.length;studentRows.innerHTML=list.map(s=>{let i=students.indexOf(s);return `<tr><td>${i+1}</td><td>${esc(s.classe)}</td><td>${esc(s.name)}</td><td>${s.sex}</td><td>${esc(s.End)}</td><td>${esc(s.Flex)}</td><td>${esc(s.Abdo)}</td><td>${esc(s.Pom)}</td><td><button class="red" onclick="removeStudent(${i})">×</button></td></tr>`}).join('')||'<tr><td colspan="9">Aucun élève.</td></tr>';scaleRows.innerHTML=scales.map((s,i)=>`<tr><td>${s.test}</td><td>${s.sex}</td><td>${esc(s.perf)}</td><td>${s.note}</td><td><button class="red" onclick="removeScale(${i})">×</button></td></tr>`).join('')||'<tr><td colspan="5">Aucun barème.</td></tr>';let res=filtered();resultSummary.textContent=`${res.length} élève(s) · Classe : ${resultClass.value||'Toutes'} · Année : ${meta.year||'Non renseignée'}`;resultRows.innerHTML=res.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.name)}</td><td>${s.sex}</td><td>${esc(s.End)}</td><td class="note">${grade('End',s.sex,s.End)}</td><td>${esc(s.Flex)}</td><td class="note">${grade('Flex',s.sex,s.Flex)}</td><td>${esc(s.Abdo)}</td><td class="note">${grade('Abdo',s.sex,s.Abdo)}</td><td>${esc(s.Pom)}</td><td class="note">${grade('Pom',s.sex,s.Pom)}</td></tr>`).join('')||'<tr><td colspan="11">Aucun élève dans cette classe.</td></tr>'}
+function removeStudent(i){if(confirm('Supprimer cet élève ?')){students.splice(i,1);persist()}}function removeScale(i){if(confirm('Supprimer cette ligne ?')){scales.splice(i,1);persist()}}
+function clearStudents(){if(confirm('Supprimer tous les élèves de la classe active ?')){students=students.filter(s=>s.classe!==activeClass);persist()}}function clearScales(){if(confirm('Supprimer tous les barèmes ?')){scales=[];persist()}}
+function download(data,name,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function outputRows(){return [['N°','Classe','Nom et prénom','Sexe','End','Note End','Flex','Note Flex','Abdo','Note Abdo','Pom','Note Pom'],...filtered().map((s,i)=>[i+1,s.classe,s.name,s.sex,s.End,grade('End',s.sex,s.End),s.Flex,grade('Flex',s.sex,s.Flex),s.Abdo,grade('Abdo',s.sex,s.Abdo),s.Pom,grade('Pom',s.sex,s.Pom)])]}
+function exportCSV(){download('\uFEFF'+outputRows().map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),'resultats_eps.csv','text/csv;charset=utf-8')}
+function exportXLSX(){if(!window.XLSX){alert('Bibliothèque Excel indisponible.');return}let wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(outputRows());XLSX.utils.book_append_sheet(wb,ws,'Résultats');XLSX.writeFile(wb,'resultats_eps.xlsx')}
+function exportWord(){let rows=outputRows(),table='<table border="1" cellspacing="0" cellpadding="5">'+rows.map((r,i)=>'<tr>'+r.map(c=>i===0?'<th>'+esc(c)+'</th>':'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table>';let doc='<html><head><meta charset="utf-8"><style>body{font-family:Arial}table{border-collapse:collapse;font-size:10pt}th{background:#dce7f5}</style></head><body><h2>EPS NOTATION – Résultats</h2><p>Classe : '+esc(resultClass.value)+' | Année : '+esc(meta.year)+'</p>'+table+'</body></html>';download('\uFEFF'+doc,'resultats_eps.doc','application/msword')}
+async function exportJPG(){if(!window.html2canvas){alert('Bibliothèque image indisponible.');return}try{let c=await html2canvas(resultCard,{scale:2,backgroundColor:'#ffffff'});let a=document.createElement('a');a.download='resultats_eps.jpg';a.href=c.toDataURL('image/jpeg',.95);a.click()}catch(e){alert('Export image impossible : '+e.message)}}
+function backup(){download(JSON.stringify({version:2,students,scales,meta},null,2),'sauvegarde_eps.json','application/json')}
+async function restore(file){if(!file)return;try{let d=JSON.parse(await file.text());if(!Array.isArray(d.students)||!Array.isArray(d.scales))throw Error('Fichier de sauvegarde non reconnu');if(!confirm('Remplacer les données actuelles par cette sauvegarde ?'))return;students=d.students;scales=d.scales;meta=d.meta||meta;persist();alert('Sauvegarde restaurée.')}catch(e){alert('Restauration impossible : '+e.message)}backupFile.value=''}
 render();
-</script>
-</body></html>
+</script></body></html>
