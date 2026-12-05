@@ -7,7 +7,17 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
-<style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <script>
+const SUPABASE_URL = "https://zfuqnbmguccrltvlitng.supabase.co";
+const SUPABASE_KEY = "sb_publishable_102yh-bCkrHMXlMy4jx5tA_jlAF6h8X";
+
+const sb = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
+  <style>
 :root{--blue:#123b72;--blue2:#1d5ca8;--orange:#f28c28;--bg:#f3f6fb;--ink:#172235;--muted:#65738a;--line:#e1e7f0}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px system-ui,Arial;color:var(--ink)}
 header{background:linear-gradient(120deg,var(--blue),var(--blue2));color:white;padding:22px 18px;border-radius:0 0 22px 22px}
